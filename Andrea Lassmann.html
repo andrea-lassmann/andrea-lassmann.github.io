@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Andrea Lassmann</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  academic, calm and confident
+   IDEA   a trade map: the gravity model she teaches, drawn as flows between economies
+   PICTURE full-width band of nodes and arcs, arc weight set by a gravity rule
+   COLOUR white ground, cobalt band, coral accent for links and the active filter
+   TYPE   Source Serif 4 for names and headings, Source Sans 3 for text
+   LAYOUT name across the top of the band, map beneath it; then about, research, teaching, contact */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1120);--ink:light-dark(#141a26,#e8ecf4);--mute:light-dark(#566070,#a4aec0);--line:light-dark(#e2e5eb,#232c44);--band:light-dark(#1f3cb4,#101c58);--soft:light-dark(#f3f5fb,#121a30);--acc:light-dark(#d9482b,#ff8a6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:650;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,42px)}
+a{color:var(--acc);text-underline-offset:3px}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--band);color:#fff;border-bottom:1px solid rgb(255 255 255/.14)}
+nav .wrap{display:flex;align-items:center;gap:8px 22px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+nav b{font-family:"Source Serif 4",Georgia,serif;font-weight:650;font-size:18px;margin-right:auto}
+nav a{color:#fff;text-decoration:none;opacity:.86;padding:6px 0;font-size:16px}
+nav a:hover,nav a:focus-visible{opacity:1;text-decoration:underline}
+header{background:var(--band);color:#fff;padding-bottom:0}
+header h1{font-size:clamp(44px,7vw,80px)}
+.role{font-size:clamp(18px,2vw,22px);margin:12px 0 0;opacity:.92;max-width:42ch}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgb(255 255 255/.55);color:#fff;text-decoration:none;font-weight:600;font-size:16px}
+.btn:hover,.btn:focus-visible{background:#fff;color:var(--band)}
+.btn.main{background:#fff;color:#1f3cb4}
+.btn.main:hover{background:transparent;color:#fff}
+#map{height:clamp(220px,30vw,340px);margin-top:28px;margin-inline:calc(-1 * max(5vw,16px))}
+.cap{font-size:13px;opacity:.75;margin:0;padding:8px 0 14px}
+@keyframes flow{to{stroke-dashoffset:-40}}
+#map .f{animation:flow 3s linear infinite}
+</style>
+<nav aria-label="Sections"><div class="wrap"><b>Andrea Lassmann</b><a href="#about">About</a><a href="#research">Research</a><a href="#cv">CV</a><a href="#teaching">Teaching</a><a href="#contact">Contact</a></div></nav>
+<header class="band"><div class="wrap">
+  <h1>Andrea Lassmann</h1>
+  <p class="role">Professor of International Economic Policy, Johannes Gutenberg University Mainz</p>
+  <div class="links">
+    <a class="btn main" href="cv.pdf">CV (PDF)</a>
+    <a class="btn" href="https://international-policy.economics.uni-mainz.de/">Chair website</a>
+    <a class="btn" href="https://fr.linkedin.com/in/andrea-lassmann-010313151">LinkedIn</a>
+  </div>
+  <div class="fig" id="map" role="img" aria-label="Abstract map of trade flows between economies"><svg id="mapsvg"></svg></div>
+  <p class="cap">Flows drawn with a gravity rule: larger and closer economies trade more.</p>
+</div></header>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.about p{margin:16px 0 0;max-width:62ch}
+.facts{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:22px 24px}
+.facts dt{font-size:14px;color:var(--mute);margin-top:14px}
+.facts dt:first-child{margin-top:0}
+.facts dd{margin:2px 0 0;font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;padding:0;list-style:none}
+.tags li{border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:15px}
+@media(max-width:760px){.about{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="about" class="band"><div class="wrap about">
+  <div>
+    <h2>About</h2>
+    <p>I am Professor of International Economic Policy at Johannes Gutenberg University Mainz. My research is in international trade, public economics and urban and regional economics. I study, among other things, how a shared language shapes trade, how immigration links firms to international production networks, and how taxes interact with trade, housing and digital markets.</p>
+    <p>Before joining Mainz in 2020, I worked as a Trade Policy Analyst at the OECD in Paris, as Chief Economist at Wellershoff &amp; Partners in Zurich, and as a researcher at ETH Zurich and the KOF Swiss Economic Institute. I received my PhD in Economics from ETH Zurich. I am a CESifo Research Network Affiliate and have advised the IDB, ECLAC and the OECD on trade policy questions.</p>
+    <ul class="tags"><li>International trade</li><li>International taxation</li><li>Language and trade</li><li>Migration</li><li>Global value chains</li><li>Urban and regional economics</li></ul>
+  </div>
+  <dl class="facts">
+    <dt>Current position</dt><dd>Professor of Economics (W3), Chair of International Economic Policy, JGU Mainz</dd>
+    <dt>Previously</dt><dd>Trade Policy Analyst, OECD</dd><dd>ETH Zurich and KOF Swiss Economic Institute</dd>
+    <dt>PhD</dt><dd>Economics, ETH Zurich, 2013</dd>
+    <dt>Affiliation</dt><dd>CESifo Research Network</dd>
+    <dt>Latest article</dt><dd><a href="https://doi.org/10.1016/j.euroecorev.2024.104935">Global spillovers of taxation in the online advertising market</a>, European Economic Review, 2025</dd>
+  </dl>
+</div></section>
+
+<style>
+#research{border-top:1px solid var(--line)}
+.rhead{display:flex;flex-wrap:wrap;align-items:end;gap:16px 24px;justify-content:space-between}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;align-items:center}
+.chip{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.chip:focus-visible,#q:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.chip span{opacity:.75;margin-left:4px}
+#q{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:min(100%,280px)}
+.grp h3{font-size:24px;margin:40px 0 4px}
+.pub{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:4px 16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.yr{font-variant-numeric:tabular-nums;color:var(--mute);font-weight:600;padding-top:1px}
+.pt{font-family:"Source Serif 4",Georgia,serif;font-weight:500;font-size:19px;line-height:1.3}
+.pt a{color:var(--ink);text-decoration-color:var(--acc)}
+.pt a:hover{color:var(--acc)}
+.pm{font-size:15px;color:var(--mute);margin-top:3px}
+.pm i{color:var(--ink)}
+.empty{color:var(--mute);padding:20px 0}
+.pn{font-size:14px;color:var(--acc);margin-top:3px}
+@media(max-width:520px){.pub{grid-template-columns:minmax(0,1fr)}.yr{font-size:14px}}
+</style>
+<section id="research" class="band"><div class="wrap">
+  <div class="rhead"><h2>Research</h2><input id="q" type="search" placeholder="Search titles, co-authors, journals" aria-label="Search publications"></div>
+  <div class="ctl" id="chips" role="group" aria-label="Filter by type"></div>
+  <div id="pubs"></div>
+</div></section>
+
+<style>
+#cv{border-top:1px solid var(--line)}
+.cvtop{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px}
+.cvtop a{font-weight:600}
+.cvg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px clamp(24px,5vw,64px);margin-top:10px}
+.cvb h3{font-size:22px;margin:30px 0 8px}
+.r{display:grid;grid-template-columns:8.2em minmax(0,1fr);gap:2px 16px;padding:9px 0;border-bottom:1px solid var(--line)}
+.r .d{color:var(--mute);font-variant-numeric:tabular-nums;font-size:15px;padding-top:2px}
+.r b{font-weight:600}
+.r .s{display:block;color:var(--mute);font-size:15px}
+.plain{margin:0;padding-left:18px}
+.plain li{margin:5px 0}
+.lang{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:10px}
+.lv{border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.lv b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:26px;font-weight:650;line-height:1.1}
+.lv span{font-size:15px;color:var(--mute)}
+.ref{font-size:15px;color:var(--mute);margin:8px 0 0}
+@media(max-width:760px){.cvg{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.r{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="cv" class="band"><div class="wrap">
+  <div class="cvtop"><h2>Curriculum vitae</h2><a href="cv.pdf">Download CV (PDF)</a></div>
+  <div class="cvg">
+    <div class="cvb">
+      <h3>Positions</h3>
+      <div class="r"><div class="d">2020–</div><div><b>Professor of Economics (W3)</b>, Chair of International Economic Policy<span class="s">Johannes Gutenberg University Mainz</span></div></div>
+      <div class="r"><div class="d">2018–2019</div><div><b>Trade Policy Analyst</b>, Trade in Services Division<span class="s">OECD, Trade and Agriculture Directorate, Paris</span></div></div>
+      <div class="r"><div class="d">2017–2018</div><div><b>Chief Economist</b><span class="s">Wellershoff &amp; Partners Ltd., Zurich</span></div></div>
+      <div class="r"><div class="d">2013–2017</div><div><b>Postdoctoral Researcher</b><span class="s">Chair of Applied Economics, ETH Zurich</span></div></div>
+      <div class="r"><div class="d">2007–2013</div><div><b>Expert for Trade and Balance of Payments</b>, macroeconomic forecasting<span class="s">KOF Swiss Economic Institute, ETH Zurich</span></div></div>
+      <div class="r"><div class="d">2005–2007</div><div><b>Short-term Business Statistics Coordinator</b><span class="s">Statistics Austria, Vienna</span></div></div>
+      <h3>Affiliations</h3>
+      <div class="r"><div class="d">2024–</div><div><b>CESifo Research Network</b>, Affiliate</div></div>
+      <h3>Education</h3>
+      <div class="r"><div class="d">2007–2013</div><div><b>PhD in Economics</b> (Doctor of Sciences), ETH Zurich<span class="s">Advisors: Jan-Egbert Sturm and Peter Egger</span></div></div>
+      <div class="r"><div class="d">2003–2005</div><div><b>Master in Economics</b><span class="s">Vienna University of Economics and Business</span></div></div>
+      <div class="r"><div class="d">Spring 2003</div><div><b>Erasmus exchange semester</b><span class="s">Université Paris Dauphine</span></div></div>
+      <div class="r"><div class="d">1999–2003</div><div><b>International Business Administration</b><span class="s">Vienna University of Economics and Business</span></div></div>
+      <h3>Grants and awards</h3>
+      <div class="r"><div class="d">2025</div><div><b>NA-DAAD Erasmus+ mobility subproject</b><span class="s">Cooperation with Rizki Nauli Siregar, Universitas Indonesia (Jakarta)</span></div></div>
+      <div class="r"><div class="d">2017</div><div><b>NET Institute grant</b><span class="s">with Á. and R. Cuevas, F. Liberini and A. Russo</span></div></div>
+      <div class="r"><div class="d">2014</div><div><b>IIPF Peggy and Richard Musgrave Prize</b><span class="s">with C. Basten and M. v. Ehrlich</span></div></div>
+      <div class="r"><div class="d">2014</div><div><b>SECO research grant</b> on global value chains and their importance for Switzerland<span class="s">with D. Fauceglia, A. Shingal and M. Wermelinger</span></div></div>
+      <div class="r"><div class="d">2002</div><div><b>Merit scholarship</b>, Vienna University of Economics and Business</div></div>
+      <h3>Consulting</h3>
+      <div class="r"><div class="d">2022–2023</div><div><b>Inter-American Development Bank (IDB)</b><span class="s">Skills and Multinational Production</span></div></div>
+      <div class="r"><div class="d">2021</div><div><b>UN ECLAC</b><span class="s">Gender Gaps, Services Trade and Policy Tools to Contribute to Gender Equality</span></div></div>
+      <div class="r"><div class="d">2020</div><div><b>OECD</b><span class="s">Services Trade and Labour Market Outcomes</span></div></div>
+    </div>
+    <div class="cvb">
+      <h3>Research visits</h3>
+      <div class="r"><div class="d">2024</div><div><b>CES Visiting Scholar</b>, LMU Munich</div></div>
+      <div class="r"><div class="d">2024</div><div><b>Visiting Professor</b>, University of Virginia, Charlottesville</div></div>
+      <div class="r"><div class="d">2012</div><div><b>Invited short visit</b>, HSE Center for Market Studies and Spatial Economics, St. Petersburg</div></div>
+      <h3>Invited talks</h3>
+      <div class="r"><div class="d">2026</div><div>World Trade Institute</div></div>
+      <div class="r"><div class="d">2025</div><div>University of Hohenheim</div></div>
+      <div class="r"><div class="d">2024</div><div>IDB Washington D.C., University of Virginia, LMU Munich</div></div>
+      <div class="r"><div class="d">2022</div><div>TU Chemnitz (online)</div></div>
+      <div class="r"><div class="d">2021</div><div>Applied Microeconomics and Organization Seminar (Goethe University Frankfurt and Frankfurt School), EC-JRC Fiscal Policy Modelling Workshop, ELSNIT, Trade Policy Research Forum (online)</div></div>
+      <div class="r"><div class="d">2020</div><div>ECLAC Conference on International Trade and Gender Equality, OECD Working Party of the Trade Committee</div></div>
+      <div class="r"><div class="d">2019</div><div>University of Potsdam, University of Kiel</div></div>
+      <div class="r"><div class="d">2018</div><div>JGU Mainz, TU Darmstadt</div></div>
+      <div class="r"><div class="d">2017</div><div>JKU Linz, University of Innsbruck</div></div>
+      <div class="r"><div class="d">2011–2016</div><div>ZEW Mannheim, University of Hamburg, Austrian Institute of Economic Research (WIFO), Swiss National Bank</div></div>
+      <h3>Recent conferences</h3>
+      <div class="r"><div class="d">2025</div><div>Göttingen Workshop International Economics, CESifo Venice Summer Institute</div></div>
+      <div class="r"><div class="d">2024</div><div>Workshop on Services Trade, Central Bank of Uruguay (online), ETSG Athens</div></div>
+      <div class="r"><div class="d">2023</div><div>Sardinia Empirical Trade Conference, ETSG Surrey</div></div>
+      <div class="r"><div class="d">2021–2022</div><div>EEA Milan, EEA (online)</div></div>
+      <div class="r"><div class="d">2018–2019</div><div>OECD Applied Economics Seminar, CESifo Venice Summer Institute</div></div>
+      <h3>Professional activities</h3>
+      <ul class="plain">
+        <li>Board and Selection Committee Member, Graduate School of Economics, Finance and Management (GSEFM)</li>
+        <li>Equal Opportunities Officer, Department FB03, JGU Mainz</li>
+        <li>Interdisciplinary Public Policy (IPP) Coordination Committee, JGU Mainz, 2020–2024</li>
+        <li>Mercator Science-Policy Fellowship talks, Goethe University Frankfurt</li>
+        <li>Standing Committee for Regional Science, German Economic Association</li>
+        <li>Programme Committee, ESCoE Conference on Economic Measurement</li>
+        <li>Live interview on US tariffs, SAT.1 regional, April 2025</li>
+      </ul>
+      <p class="ref">Referee for American Economic Journal: Economic Policy, Bulletin of Economic Research, DFG, Economics Letters, Economic Inquiry, Empirical Economics, European Economic Review, German Economic Review, Journal of Economic Behavior &amp; Organization, Journal of Economic Geography, Journal of International Economics, Journal of Labor Economics, Oxford Economic Papers, Quarterly Journal of Economics, Regional Science and Urban Economics, Review of International Economics, Review of World Economics / Weltwirtschaftliches Archiv, Small Business Economics, The Journal of International Trade &amp; Economic Development; Spring Meeting of Young Economists (SMYE) 2013, 2015, 2016, 2018.</p>
+      <h3>Languages</h3>
+      <div class="lang">
+        <div class="lv"><b>Native</b><span>German</span></div>
+        <div class="lv"><b>C2</b><span>English</span></div>
+        <div class="lv"><b>C1</b><span>French</span></div>
+        <div class="lv"><b>A2</b><span>Italian</span></div>
+        <div class="lv"><b>7 years</b><span>Latin, at school</span></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+#teaching{background:var(--soft)}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;margin-top:26px}
+.tc{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+.tc h3{font-size:20px}
+.tc ul{margin:10px 0 0;padding-left:18px}
+.tc li{margin:4px 0}
+.note{margin-top:28px;max-width:70ch}
+.note h3{font-size:22px;margin-bottom:6px}
+.note p{margin:6px 0}
+</style>
+<section id="teaching" class="band"><div class="wrap">
+  <h2>Teaching</h2>
+  <div class="tgrid">
+    <div class="tc"><h3>Bachelor lectures</h3><ul><li>Urban Economics</li><li>Globalization and Labor Markets</li></ul></div>
+    <div class="tc"><h3>Bachelor seminars</h3><ul><li>Digitalization and Trade</li><li>Topics in International Economic Policy</li></ul></div>
+    <div class="tc"><h3>Master lectures</h3><ul><li>Development and Growth</li><li>Economic Geography, Regional and Urban Economics</li></ul></div>
+    <div class="tc"><h3>Master seminars</h3><ul><li>Multinational Firms</li><li>Causal Inference in Mostly International Economics</li><li>Using the Gravity Model for Policy Analysis</li><li>Empirical Modelling: using scientific evidence to evaluate economics podcasts</li></ul></div>
+    <div class="tc"><h3>PhD</h3><ul><li>Trade Policy Analysis (GSEFM)</li></ul></div>
+    <div class="tc"><h3>Earlier</h3><ul><li>Intermediate Econometrics, MSc, ETH Zurich (fall 2013, 2014, 2015)</li></ul></div>
+  </div>
+  <div class="note">
+    <p>Current course details are on the <a href="https://international-policy.economics.uni-mainz.de/">chair website</a>.</p>
+  </div>
+</div></section>
+
+<style>
+#contact{background:var(--band);color:#fff}
+#contact a{color:#fff}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px;margin-top:22px}
+.cgrid h3{font-size:15px;font-family:inherit;font-weight:600;letter-spacing:0;opacity:.75;margin-bottom:6px}
+.cgrid p{margin:0}
+.nw{white-space:nowrap}
+footer{background:var(--band);color:#fff;border-top:1px solid rgb(255 255 255/.14);font-size:14px;padding:18px max(5vw,16px)}
+footer .wrap{opacity:.75}
+</style>
+<section id="contact" class="band"><div class="wrap">
+  <h2>Contact</h2>
+  <div class="cgrid">
+    <div><h3>Email</h3><p>andrea dot lassmann at uni-mainz dot de</p></div>
+    <div><h3>Elsewhere</h3><p><a href="https://international-policy.economics.uni-mainz.de/">Chair of International Economic Policy</a><br><a href="https://fr.linkedin.com/in/andrea-lassmann-010313151">LinkedIn</a><br><a href="cv.pdf">CV (PDF)</a></p></div>
+  </div>
+</div></section>
+<footer><div class="wrap">© 2026 Andrea Lassmann</div></footer>
+
+<script>
+{
+const P=[
+{t:"wp",y:"",ti:"Decomposing the Margins of Transfer Pricing",a:"with Sarah Lein and Benedikt Zoller-Rydzek",v:"Work in progress",n:"Earlier version: KOF Working Papers 450, 2019",u:"https://www.research-collection.ethz.ch/handle/20.500.11850/322881"},
+{t:"wp",y:"",ti:"An Assessment of the Home-Market Effect with New Data on Preferences",a:"with Katharina Erhardt, Federica Liberini, Antonio Russo, Ángel Cuevas and Rubén Cuevas",v:"Work in progress"},
+{t:"wp",y:"",ti:"Language, Globalization and International Trade",a:"with Mina Taniguchi",v:"Work in progress"},
+{t:"wp",y:"",ti:"Skills and Multinational Production",a:"with Christian Volpe Martincus",v:"Revise and resubmit, European Economic Review",n:"IDB Working Paper, 2025",u:"https://doi.org/10.18235/0013539"},
+{t:"wp",y:"",ti:"Servitization and the Impact of Trade Policy on Goods Trade",a:"with Shiyun Hu",v:"Work in progress"},
+{t:"wp",y:"",ti:"Crissing the Crosses: On Yardstick Competition Among Christian Churches",a:"with Peter Egger, Marko Koethenbuerger and Gabriel Loumeau",v:"Work in progress"},
+{t:"wp",y:"2013",ti:"Exchange Rate Transmission and Export Activity at the Firm Level",a:"",v:"KOF Working Papers",d:"331",n:"Covered in NZZ: Exporteure in Wind und Wetter, April 2013",u:"https://www.research-collection.ethz.ch/handle/20.500.11850/65233"},
+{t:"ar",y:"2025",ti:"Global Spillovers of Taxation in the Online Advertising Market: Theory and Evidence from Facebook",a:"with Federica Liberini, Antonio Russo, Ángel Cuevas and Rubén Cuevas",v:"European Economic Review",d:"172, 104935",n:"NET Institute grant 2017. Policy outline in IEB Report 3/2021",u:"https://doi.org/10.1016/j.euroecorev.2024.104935"},
+{t:"ar",y:"2019",ti:"Immigration and Firms' Integration in International Production Networks",a:"with Peter Egger and Katharina Erhardt",v:"European Economic Review",d:"111, 1–34",u:"https://doi.org/10.1016/j.euroecorev.2018.08.009"},
+{t:"ar",y:"2018",ti:"Backward Participation in Global Value Chains and Exchange Rate Driven Adjustments of Swiss Exports",a:"with Dario Fauceglia, Anirudh Shingal and Martin Wermelinger",v:"Review of World Economics",d:"154(3), 537–584",u:"https://link.springer.com/article/10.1007/s10290-018-0310-z"},
+{t:"ar",y:"2018",ti:"The Impact of Common Native Language and Immigration on Imports",a:"with Peter Egger",v:"The World Economy",d:"41(7), 1903–1916",u:"https://onlinelibrary.wiley.com/doi/10.1111/twec.12651"},
+{t:"ar",y:"2017",ti:"Income Taxes, Sorting, and the Costs of Housing: Evidence from Municipal Boundaries in Switzerland",a:"with Christoph Basten and Maximilian von Ehrlich",v:"The Economic Journal",d:"127(601), 653–687",n:"IIPF Peggy and Richard Musgrave Prize 2014",u:"https://onlinelibrary.wiley.com/doi/10.1111/ecoj.12489"},
+{t:"ar",y:"2015",ti:"The Causal Impact of Common Native Language on International Trade: Evidence from a Spatial Regression Discontinuity Design",a:"with Peter Egger",v:"The Economic Journal",d:"125(584), 699–745",u:"https://onlinelibrary.wiley.com/doi/10.1111/ecoj.12253"},
+{t:"ar",y:"2015",ti:"Productivity and R&D as Drivers of Exports and Domestic Sales: Semiparametric Evidence from French Firm-level Data",a:"with Peter Egger and Katharina Erhardt",v:"The World Economy",d:"38(7), 1115–1129",u:"https://onlinelibrary.wiley.com/doi/10.1111/twec.12223"},
+{t:"ar",y:"2015",ti:"Revisiting Native and Immigrant Entrepreneurial Activity",a:"with Christian Busch",v:"Small Business Economics",d:"45(4), 841–873",u:"https://link.springer.com/article/10.1007/s11187-015-9665-x"},
+{t:"ar",y:"2012",ti:"The Language Effect in International Trade",a:"with Peter Egger",v:"Economics Letters",d:"116(2), 221–224",n:"Covered in the Financial Times: Business à la française, March 2013",u:"https://www.sciencedirect.com/science/article/pii/S0165176512000584"},
+{t:"ar",y:"2009",ti:"Armington Product Variety Growth in Small versus Large Countries",a:"with Peter Egger and Martin Gassebner",v:"Swiss Journal of Economics and Statistics",d:"145(4), 411–419",u:"https://sjes.springeropen.com/track/pdf/10.1007/BF03399288"},
+{t:"bk",y:"2023",ti:"Immigration and International Trade",a:"with Katharina Erhardt",v:"Oxford Research Encyclopedia of Economics and Finance",u:"https://doi.org/10.1093/acrefore/9780190625979.013.901"},
+{t:"bk",y:"2016",ti:"Cultural Integration and Export Variety Overlap Across Countries",a:"with Peter Egger",v:"In M. Gazzola and B.-A. Wickström (eds.), The Economics of Language Policy, MIT Press",u:"http://mitpress.universitypressscholarship.com/view/10.7551/mitpress/9780262034708.001.0001/upso-9780262034708-chapter-012"},
+{t:"po",y:"2021",ti:"Gender Gaps, Services Trade and Policy Tools to Contribute to Gender Equality",a:"with Nanno Mulder",v:"Gender, Social Inclusion and Trade Knowledge Product Series"},
+{t:"po",y:"2020",ti:"Services Trade and Labour Market Outcomes in the United Kingdom",a:"with Francesca Spinelli",v:"OECD Trade Policy Papers",d:"No. 243",u:"https://www.oecd-ilibrary.org/trade/services-trade-and-labour-market-outcomes-in-the-united-kingdom_62112593-en"},
+{t:"po",y:"2020",ti:"Services Trade and Labour Market Outcomes",a:"",v:"OECD Trade Policy Papers",d:"No. 239",u:"https://doi.org/10.1787/1079852d-en"},
+{t:"po",y:"2014",ti:"Backward Participation in Global Value Chains and Exchange Rate Driven Adjustments of Swiss Exports",a:"with D. Fauceglia, A. Shingal and M. Wermelinger",v:"SECO study, Strukturberichterstattung",d:"Nr. 53/2"},
+{t:"po",y:"2012",ti:"How Do Economists Assess the European Economic Crisis? A Survey",a:"with A. Frick, H. Mikosch, S. Neuwirth and T. Süllow",v:"VoxEU",u:"https://voxeu.org/article/eurozone-crisis-what-do-economists-think"},
+{t:"po",y:"2012",ti:"AIECE General Report, Spring 2012 General Meeting of the Association of European Conjuncture Institutes",a:"with A. Frick, J. Hartwig, H. Mikosch, S. Neuwirth and T. Süllow",v:"KOF Studies",d:"33, Zurich"},
+{t:"po",y:"2011",ti:"Der starke Franken: Was getan werden kann",a:"with J. Hartwig, I. Iselin, M.J. Lamla and J.-E. Sturm",v:"Ökonomenstimme",u:"https://www.oekonomenstimme.org/artikel/2011/08/der-starke-franken-was-getan-werden-kann/"},
+{t:"po",y:"2011",ti:"Der Einfluss der Wechselkursentwicklung auf die schweizerischen Warenexporte: Eine disaggregierte Analyse",a:"with M.J. Lamla",v:"KOF Analysen",d:"Summer 2011, 31–49"},
+{t:"po",y:"2010",ti:"Wirtschaftliche Entwicklung 2010",a:"with J.-E. Sturm",v:"Jahrbuch der Schweizer Hotellerie",d:"7–12"},
+{t:"po",y:"2009",ti:"Aussenhandel im Umfeld der Wirtschaftskrise",a:"",v:"Swiss Export Journal",d:"49(2), 18–20"},
+{t:"po",y:"2008",ti:"Auswirkungen der bilateralen Abkommen auf die Schweizer Wirtschaft",a:"with R. Aeppli, M. Altenburg, S. Arvanitis and others",v:"KOF Studien",d:"2, Zurich"},
+{t:"po",y:"2008",ti:"Swiss Electricity Trade: An Analysis of the Multivariate Relationships and a Short-term Forecasting Model",a:"with E. Atukeren and Y. Abrahamsen",v:"Proceedings of the 5th European Electricity Market Conference, Lisbon"}
+];
+const G=[["wp","Working papers and work in progress"],["ar","Peer-reviewed articles"],["bk","Book contributions"],["po","Selected policy reports"]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let f="all",q="";
+const chips=document.getElementById("chips"),out=document.getElementById("pubs"),qi=document.getElementById("q");
+function drawChips(){
+  const opts=[["all","All",P.length]].concat(G.map(([k,n])=>[k,n.split(" ")[0]==="Working"?"Working papers":n.replace("Selected ",""),P.filter(p=>p.t===k).length]));
+  chips.innerHTML=opts.map(([k,n,c])=>`<button class="chip" id="f-${k}" data-k="${k}" aria-pressed="${f===k}">${esc(n.charAt(0).toUpperCase()+n.slice(1))}<span>${c}</span></button>`).join("");
+}
+function render(){
+  const s=q.trim().toLowerCase();
+  const hit=p=>(f==="all"||p.t===f)&&(!s||[p.ti,p.a,p.v,p.y].join(" ").toLowerCase().includes(s));
+  const html=G.map(([k,n])=>{
+    const L=P.filter(p=>p.t===k&&hit(p));
+    if(!L.length)return "";
+    return `<div class="grp"><h3>${esc(n)}</h3>`+L.map(p=>{
+      const t=p.u?`<a href="${esc(p.u)}">${esc(p.ti)}</a>`:esc(p.ti);
+      const meta=[p.a?esc(p.a):"",`<i>${esc(p.v)}</i>${p.d?" "+esc(p.d):""}`].filter(Boolean).join(". ");
+      return `<div class="pub"><div class="yr">${esc(p.y||"Ongoing")}</div><div><div class="pt">${t}</div><div class="pm">${meta}</div>${p.n?`<div class="pn">${esc(p.n)}</div>`:""}</div></div>`;
+    }).join("")+"</div>";
+  }).join("");
+  out.innerHTML=html||`<p class="empty">No entries match “${esc(q)}”.</p>`;
+}
+chips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;f=b.dataset.k;drawChips();render();});
+qi.addEventListener("input",()=>{q=qi.value;render();});
+drawChips();render();
+
+const svg=document.getElementById("mapsvg"),box=document.getElementById("map");
+function rnd(seed){let s=seed;return()=>(s=s*16807%2147483647)/2147483647;}
+function drawMap(){
+  const W=box.clientWidth,H=box.clientHeight;if(!W||!H)return;
+  const r=rnd(20121);const n=W<520?14:26;const N=[];
+  for(let i=0;i<n;i++){const m=r()**2.2;N.push({x:W*(.04+.92*r()),y:H*(.12+.76*r()),m:4+m*26});}
+  const E=[];
+  for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const a=N[i],b=N[j];const d=Math.hypot(a.x-b.x,a.y-b.y)/W;E.push({a,b,g:a.m*b.m/((d+.08)**2)});}
+  E.sort((u,v)=>v.g-u.g);const top=E.slice(0,n*2.2|0);const gmax=top[0].g;
+  const arcs=top.map((e,k)=>{const{a,b}=e;const mx=(a.x+b.x)/2,my=(a.y+b.y)/2-Math.hypot(a.x-b.x,a.y-b.y)*.28;const w=.6+5*Math.sqrt(e.g/gmax);const o=.18+.5*Math.sqrt(e.g/gmax);
+    const path=`M${a.x.toFixed(1)} ${a.y.toFixed(1)}Q${mx.toFixed(1)} ${my.toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)}`;
+    return `<path d="${path}" fill="none" stroke="#fff" stroke-opacity="${o.toFixed(2)}" stroke-width="${w.toFixed(1)}" stroke-linecap="round"/>`+(k<8?`<path class="f" d="${path}" fill="none" stroke="#ffb59f" stroke-width="${Math.max(1.4,w*.45).toFixed(1)}" stroke-dasharray="3 37" stroke-linecap="round" style="animation-delay:${(-k*.37).toFixed(2)}s"/>`:"");}).join("");
+  const dots=N.map(p=>`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${(p.m*.55).toFixed(1)}" fill="#fff" fill-opacity=".14"/><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${(p.m*.3+1.5).toFixed(1)}" fill="#fff"/>`).join("");
+  svg.innerHTML=arcs+dots;
+}
+const ro=new ResizeObserver(drawMap);ro.observe(box);
+}
+</script>
+</body>
+</html>
